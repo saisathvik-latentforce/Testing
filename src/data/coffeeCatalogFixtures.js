@@ -111,7 +111,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1270,
     score: 87.0,
-    price: 20.30,
+    price: 20.3,
   },
   {
     id: 'catalog-sample-011',
@@ -221,7 +221,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1640,
     score: 85.1,
-    price: 12.60,
+    price: 12.6,
   },
   {
     id: 'catalog-sample-021',
@@ -331,7 +331,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2010,
     score: 83.2,
-    price: 23.90,
+    price: 23.9,
   },
   {
     id: 'catalog-sample-031',
@@ -441,7 +441,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 930,
     score: 81.3,
-    price: 16.20,
+    price: 16.2,
   },
   {
     id: 'catalog-sample-041',
@@ -551,7 +551,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1300,
     score: 88.3,
-    price: 27.50,
+    price: 27.5,
   },
   {
     id: 'catalog-sample-051',
@@ -661,7 +661,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1670,
     score: 86.4,
-    price: 19.80,
+    price: 19.8,
   },
   {
     id: 'catalog-sample-061',
@@ -771,7 +771,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2040,
     score: 84.5,
-    price: 12.10,
+    price: 12.1,
   },
   {
     id: 'catalog-sample-071',
@@ -881,7 +881,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 960,
     score: 82.6,
-    price: 23.40,
+    price: 23.4,
   },
   {
     id: 'catalog-sample-081',
@@ -991,7 +991,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1330,
     score: 80.7,
-    price: 15.70,
+    price: 15.7,
   },
   {
     id: 'catalog-sample-091',
@@ -1101,7 +1101,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1700,
     score: 87.7,
-    price: 27.00,
+    price: 27.0,
   },
   {
     id: 'catalog-sample-101',
@@ -1211,7 +1211,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2070,
     score: 85.8,
-    price: 19.30,
+    price: 19.3,
   },
   {
     id: 'catalog-sample-111',
@@ -1321,7 +1321,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 990,
     score: 83.9,
-    price: 11.60,
+    price: 11.6,
   },
   {
     id: 'catalog-sample-121',
@@ -1431,7 +1431,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1360,
     score: 82.0,
-    price: 22.90,
+    price: 22.9,
   },
   {
     id: 'catalog-sample-131',
@@ -1541,7 +1541,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1730,
     score: 80.1,
-    price: 15.20,
+    price: 15.2,
   },
   {
     id: 'catalog-sample-141',
@@ -1651,7 +1651,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2100,
     score: 87.1,
-    price: 26.50,
+    price: 26.5,
   },
   {
     id: 'catalog-sample-151',
@@ -1761,7 +1761,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 1020,
     score: 85.2,
-    price: 18.80,
+    price: 18.8,
   },
   {
     id: 'catalog-sample-161',
@@ -1871,7 +1871,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1390,
     score: 83.3,
-    price: 11.10,
+    price: 11.1,
   },
   {
     id: 'catalog-sample-171',
@@ -1981,7 +1981,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1760,
     score: 81.4,
-    price: 22.40,
+    price: 22.4,
   },
   {
     id: 'catalog-sample-181',
@@ -2091,7 +2091,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2130,
     score: 88.4,
-    price: 14.70,
+    price: 14.7,
   },
   {
     id: 'catalog-sample-191',
@@ -2201,7 +2201,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 1050,
     score: 86.5,
-    price: 26.00,
+    price: 26.0,
   },
   {
     id: 'catalog-sample-201',
@@ -2311,7 +2311,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1420,
     score: 84.6,
-    price: 18.30,
+    price: 18.3,
   },
   {
     id: 'catalog-sample-211',
@@ -2421,7 +2421,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1790,
     score: 82.7,
-    price: 10.60,
+    price: 10.6,
   },
   {
     id: 'catalog-sample-221',
@@ -2531,7 +2531,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2160,
     score: 80.8,
-    price: 21.90,
+    price: 21.9,
   },
   {
     id: 'catalog-sample-231',
@@ -2641,7 +2641,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Lemon', 'Jasmine', 'Apricot'],
     altitudeMeters: 1080,
     score: 87.8,
-    price: 14.20,
+    price: 14.2,
   },
   {
     id: 'catalog-sample-241',
@@ -2751,7 +2751,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Berry', 'Floral', 'Honey'],
     altitudeMeters: 1450,
     score: 85.9,
-    price: 25.50,
+    price: 25.5,
   },
   {
     id: 'catalog-sample-251',
@@ -2861,7 +2861,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Peach', 'Tea', 'Bergamot'],
     altitudeMeters: 1820,
     score: 84.0,
-    price: 17.80,
+    price: 17.8,
   },
   {
     id: 'catalog-sample-261',
@@ -2971,7 +2971,7 @@ export const coffeeCatalogFixtures = [
     tastingNotes: ['Apple', 'Toffee', 'Hazelnut'],
     altitudeMeters: 2190,
     score: 82.1,
-    price: 10.10,
+    price: 10.1,
   },
   {
     id: 'catalog-sample-271',

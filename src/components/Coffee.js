@@ -11,6 +11,7 @@ import {
   IconButton,
   InputAdornment,
   InputLabel,
+  LinearProgress,
   MenuItem,
   Rating,
   Select,
@@ -23,9 +24,11 @@ import {
 import {
   AddRounded,
   CloseRounded,
+  LocalShippingOutlined,
   RemoveRounded,
   SearchRounded,
   TuneRounded,
+  VisibilityOutlined,
 } from '@mui/icons-material';
 import { alpha } from '@mui/material/styles';
 
@@ -35,6 +38,7 @@ import { readJSON, writeJSON } from '../services/storage';
 
 import AddCoffeeDialog from './AddCoffeeDialog';
 import CoffeeCardSkeleton from './CoffeeCardSkeleton';
+import QuickViewDialog from './QuickViewDialog';
 import { useCart } from './CartContext';
 
 const CUSTOM_MENU_KEY = 'cuppacart_custom_menu';
@@ -46,11 +50,12 @@ const loadProducts = () => {
 };
 
 const Coffee = () => {
-  const { addToCart, updateQuantity, cart } = useCart();
+  const { addToCart, updateQuantity, cart, total } = useCart();
   const { showSuccess } = useNotification();
   const [products, setProducts] = useState(loadProducts);
   const [loading, setLoading] = useState(true);
   const [openDialog, setOpenDialog] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [activeVendorFilters, setActiveVendorFilters] = useState([]);
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -66,6 +71,8 @@ const Coffee = () => {
 
   const vendors = useMemo(() => [...new Set(products.map(product => product.vendor))], [products]);
   const getCartQty = id => cart.find(item => item.id === id)?.quantity || 0;
+  const amountToFreeDelivery = Math.max(35 - total, 0);
+  const freeDeliveryProgress = Math.min((total / 35) * 100, 100);
 
   const handleSearchChange = value => {
     setQuery(value);
@@ -128,8 +135,38 @@ const Coffee = () => {
   };
 
   return (
-    <Box component="section" id="coffee" sx={{ py: { xs: 8, md: 11 } }}>
+    <Box component="section" id="coffee" sx={{ py: { xs: 7, md: 10 } }}>
       <Container maxWidth="lg">
+        {total > 0 && (
+          <Box
+            sx={{
+              mb: 4,
+              p: 2,
+              px: 3,
+              borderRadius: 3,
+              bgcolor: 'background.paper',
+              border: '1px solid',
+              borderColor: 'divider',
+              boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
+            }}
+          >
+            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 1 }}>
+              <LocalShippingOutlined color="primary" fontSize="small" />
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                {amountToFreeDelivery > 0
+                  ? `Add $${amountToFreeDelivery.toFixed(2)} more for complimentary shipping!`
+                  : 'You have unlocked FREE shipping on this order!'}
+              </Typography>
+            </Stack>
+            <LinearProgress
+              variant="determinate"
+              value={freeDeliveryProgress}
+              color={amountToFreeDelivery === 0 ? 'success' : 'primary'}
+              sx={{ height: 6, borderRadius: 3 }}
+            />
+          </Box>
+        )}
+
         <Stack
           direction={{ xs: 'column', md: 'row' }}
           justifyContent="space-between"
@@ -171,6 +208,7 @@ const Coffee = () => {
             border: '1px solid',
             borderColor: 'divider',
             borderRadius: 3,
+            boxShadow: '0 4px 16px rgba(0,0,0,0.02)',
           }}
         >
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
@@ -188,7 +226,11 @@ const Coffee = () => {
                 ),
                 endAdornment: query ? (
                   <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => handleSearchChange('')} aria-label="Clear search">
+                    <IconButton
+                      size="small"
+                      onClick={() => handleSearchChange('')}
+                      aria-label="Clear search"
+                    >
                       <CloseRounded fontSize="small" />
                     </IconButton>
                   </InputAdornment>
@@ -255,8 +297,17 @@ const Coffee = () => {
                       display: 'flex',
                       flexDirection: 'column',
                       overflow: 'hidden',
-                      transition: 'transform .25s ease, box-shadow .25s ease',
-                      '&:hover': { transform: 'translateY(-5px)', boxShadow: 6 },
+                      position: 'relative',
+                      transition: 'all .25s ease',
+                      '&:hover': {
+                        transform: 'translateY(-6px)',
+                        boxShadow: theme =>
+                          `0 18px 36px -12px ${alpha(theme.palette.text.primary, 0.16)}`,
+                        '& .quick-view-btn': {
+                          opacity: 1,
+                          transform: 'translateY(0)',
+                        },
+                      },
                     }}
                   >
                     <Box
@@ -270,13 +321,15 @@ const Coffee = () => {
                     >
                       <CardMedia
                         component="img"
-                        height="225"
+                        height="230"
                         image={product.image}
                         alt={product.title}
                         sx={{
                           objectFit: 'cover',
                           filter: isActive ? 'none' : 'grayscale(1)',
                           opacity: isActive ? 1 : 0.7,
+                          transition: 'transform 0.4s ease',
+                          '&:hover': { transform: 'scale(1.05)' },
                         }}
                       />
                       <Chip
@@ -286,11 +339,41 @@ const Coffee = () => {
                           position: 'absolute',
                           top: 12,
                           left: 12,
-                          bgcolor: alpha('#fff', 0.9),
+                          bgcolor: alpha('#fff', 0.92),
                           color: '#2a1b12',
+                          fontWeight: 700,
                           backdropFilter: 'blur(8px)',
+                          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
                         }}
                       />
+
+                      <Button
+                        className="quick-view-btn"
+                        size="small"
+                        variant="contained"
+                        startIcon={<VisibilityOutlined fontSize="small" />}
+                        onClick={() => setQuickViewProduct(product)}
+                        sx={{
+                          position: 'absolute',
+                          bottom: 12,
+                          right: 12,
+                          opacity: { xs: 1, sm: 0 },
+                          transform: { xs: 'none', sm: 'translateY(6px)' },
+                          transition: 'all 0.25s ease',
+                          bgcolor: alpha('#fff', 0.95),
+                          color: '#2a1b12',
+                          fontWeight: 700,
+                          fontSize: '0.75rem',
+                          minHeight: 32,
+                          px: 1.5,
+                          backdropFilter: 'blur(8px)',
+                          '&:hover': {
+                            bgcolor: '#fff',
+                          },
+                        }}
+                      >
+                        Quick View
+                      </Button>
                     </Box>
                     <CardContent sx={{ p: 2.5, display: 'flex', flexDirection: 'column', flex: 1 }}>
                       <Stack
@@ -299,23 +382,43 @@ const Coffee = () => {
                         alignItems="flex-start"
                         spacing={2}
                       >
-                        <Typography variant="h6" component="h3">
+                        <Typography
+                          variant="h6"
+                          component="h3"
+                          onClick={() => setQuickViewProduct(product)}
+                          sx={{
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            '&:hover': { color: 'primary.main' },
+                          }}
+                        >
                           {product.title}
                         </Typography>
-                        <Typography variant="h6" color="primary.main">
+                        <Typography variant="h6" color="primary.main" sx={{ fontWeight: 800 }}>
                           ${product.price.toFixed(2)}
                         </Typography>
                       </Stack>
                       <Stack direction="row" alignItems="center" spacing={0.75} sx={{ my: 1 }}>
                         <Rating value={4.8} precision={0.1} size="small" readOnly />
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ fontWeight: 600 }}
+                        >
                           ({product.itemsSold + 18})
                         </Typography>
                       </Stack>
                       <Typography
                         variant="body2"
                         color="text.secondary"
-                        sx={{ lineHeight: 1.65, mb: 2.5 }}
+                        sx={{
+                          lineHeight: 1.6,
+                          mb: 2.5,
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                        }}
                       >
                         {product.description}
                       </Typography>
@@ -324,7 +427,7 @@ const Coffee = () => {
                         direction="row"
                         justifyContent="space-between"
                         alignItems="center"
-                        sx={{ mt: 'auto' }}
+                        sx={{ mt: 'auto', pt: 1 }}
                       >
                         {quantity > 0 ? (
                           <Stack
@@ -360,6 +463,7 @@ const Coffee = () => {
                             variant="contained"
                             onClick={() => addToCart(product)}
                             disabled={!isActive}
+                            sx={{ fontWeight: 700 }}
                           >
                             {isActive ? 'Add to order' : 'Sold out'}
                           </Button>
@@ -402,6 +506,16 @@ const Coffee = () => {
           onClose={() => setOpenDialog(false)}
           onAdd={handleAddCoffee}
           vendors={vendors}
+        />
+
+        <QuickViewDialog
+          open={Boolean(quickViewProduct)}
+          product={quickViewProduct}
+          onClose={() => setQuickViewProduct(null)}
+          quantity={quickViewProduct ? getCartQty(quickViewProduct.id) : 0}
+          onAddToCart={addToCart}
+          onUpdateQuantity={updateQuantity}
+          isActive={quickViewProduct ? Boolean(activeStates[quickViewProduct.id]) : true}
         />
       </Container>
     </Box>

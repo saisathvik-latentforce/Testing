@@ -37,10 +37,7 @@ const Footer = () => (
             <CoffeeRounded fontSize="small" />
           </Box>
           <Box>
-            <Typography
-              variant="subtitle2"
-              sx={{ fontFamily: 'Georgia, serif', fontWeight: 700 }}
-            >
+            <Typography variant="subtitle2" sx={{ fontFamily: 'Georgia, serif', fontWeight: 700 }}>
               Roast & Ritual
             </Typography>
             <Typography variant="caption" color="text.secondary">
